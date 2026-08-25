@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUTFY CLUB</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#d4af37;
+    --gold-light:#f4d77d;
+    --gold-dark:#8d6d18;
+    --black:#050505;
+    --dark:#0b0b0b;
+    --card:#111111;
+    --white:#f7f4ec;
+    --muted:#aaa;
+}
+
+body{
+    background:
+        radial-gradient(circle at top, rgba(212,175,55,.10), transparent 35%),
+        linear-gradient(135deg,#020202,#0a0a0a,#020202);
+    color:var(--white);
+    font-family:'Montserrat',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+#intro{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    position:relative;
+}
+
+.intro-box{
+    width:100%;
+    max-width:850px;
+    animation:fadeUp 1.2s ease;
+}
+
+.logo-small{
+    color:var(--gold);
+    letter-spacing:8px;
+    font-size:12px;
+    margin-bottom:28px;
+}
+
+.intro-title{
+    font-family:'Cinzel',serif;
+    font-size:clamp(40px,8vw,82px);
+    font-weight:600;
+    letter-spacing:5px;
+    line-height:1.1;
+    background:linear-gradient(90deg,#9b761b,#fff0a8,#d4af37,#fff0a8,#9b761b);
+    -webkit-background-clip:text;
+    color:transparent;
+    background-size:300%;
+    animation:goldMove 5s linear infinite;
+}
+
+.intro-sub{
+    margin:25px 0 40px;
+    color:#aaa;
+    font-size:14px;
+    letter-spacing:3px;
+}
+
+.enter-btn{
+    border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold-light);
+    padding:16px 38px;
+    letter-spacing:4px;
+    font-size:13px;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.enter-btn:hover{
+    background:var(--gold);
+    color:#050505;
+    box-shadow:0 0 35px rgba(212,175,55,.35);
+    transform:translateY(-3px);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+#main{
+    min-height:100vh;
+    padding-bottom:80px;
+}
+
+.header{
+    padding:35px 6% 20px;
+    text-align:center;
+}
+
+.club-title{
+    font-family:'Cinzel',serif;
+    font-size:clamp(32px,6vw,60px);
+    letter-spacing:8px;
+    color:var(--gold-light);
+}
+
+.header-line{
+    width:100px;
+    height:1px;
+    background:var(--gold);
+    margin:17px auto;
+}
+
+.choose{
+    font-size:12px;
+    letter-spacing:5px;
+    color:#aaa;
+}
+
+/* =========================
+   MENU NAV
+========================= */
+
+.menu-nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    padding:30px 20px;
+    flex-wrap:wrap;
+}
+
+.menu-btn{
+    padding:13px 28px;
+    background:#0c0c0c;
+    color:#aaa;
+    border:1px solid #333;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.menu-btn:hover,
+.menu-btn.active{
+    color:#080808;
+    background:var(--gold);
+    border-color:var(--gold);
+}
+
+/* =========================
+   MENU GRID
+========================= */
+
+.menu-section{
+    max-width:1250px;
+    margin:auto;
+    padding:10px 25px;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    background:
+        linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,0)),
+        #0e0e0e;
+    border:1px solid rgba(212,175,55,.25);
+    transition:.4s;
+    overflow:hidden;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    border-color:var(--gold);
+    box-shadow:0 15px 40px rgba(0,0,0,.6),0 0 20px rgba(212,175,55,.08);
+}
+
+.food-img{
+    width:100%;
+    height:205px;
+    display:block;
+    object-fit:cover;
+    background:#171717;
+}
+
+.card-content{
+    padding:18px;
+}
+
+.card h3{
+    font-family:'Cinzel',serif;
+    font-size:16px;
+    color:#f5e6a9;
+    margin-bottom:10px;
+    line-height:1.4;
+}
+
+.description{
+    color:#888;
+    font-size:11px;
+    line-height:1.7;
+    min-height:38px;
+}
+
+.price{
+    color:var(--gold);
+    font-weight:600;
+    font-size:14px;
+    margin:15px 0;
+}
+
+.order-btn{
+    width:100%;
+    border:1px solid var(--gold-dark);
+    background:transparent;
+    color:var(--gold-light);
+    padding:11px;
+    font-size:11px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.order-btn:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+/* =========================
+   CART BUTTON
+========================= */
+
+.cart-button{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:100;
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:#090909;
+    color:var(--gold);
+    box-shadow:0 5px 30px rgba(0,0,0,.7);
+    font-size:21px;
+    transition:.3s;
+}
+
+.cart-button:hover{
+    background:var(--gold);
+    color:#000;
+    transform:scale(1.08);
+}
+
+.cart-count{
+    position:absolute;
+    right:-2px;
+    top:-2px;
+    background:#fff;
+    color:#000;
+    width:21px;
+    height:21px;
+    border-radius:50%;
+    font-size:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+/* =========================
+   ORDER MODAL
+========================= */
+
+.modal-bg{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(7px);
+    z-index:200;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.order-modal{
+    width:100%;
+    max-width:430px;
+    background:#0c0c0c;
+    border:1px solid var(--gold);
+    padding:30px;
+    box-shadow:0 20px 80px rgba(0,0,0,.8);
+    animation:modalIn .3s ease;
+    text-align:center;
+}
+
+.modal-label{
+    color:#777;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:10px;
+}
+
+.modal-title{
+    font-family:'Cinzel',serif;
+    color:var(--gold-light);
+    font-size:23px;
+    margin-bottom:10px;
+}
+
+.modal-price{
+    color:var(--gold);
+    margin-bottom:25px;
+}
+
+.buy-title{
+    color:#bbb;
+    letter-spacing:3px;
+    font-size:11px;
+    margin-bottom:17px;
+}
+
+.quantity{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin-bottom:25px;
+}
+
+.qty-btn{
+    width:40px;
+    height:40px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    background:transparent;
+    font-size:20px;
+}
+
+.qty-number{
+    min-width:35px;
+    font-size:18px;
+    color:#fff;
+}
+
+.confirm-btn{
+    width:100%;
+    padding:14px;
+    background:var(--gold);
+    border:1px solid var(--gold);
+    color:#000;
+    letter-spacing:3px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.close-btn{
+    width:100%;
+    padding:11px;
+    background:transparent;
+    color:#777;
+    border:1px solid #333;
+}
+
+/* =========================
+   CART PANEL
+========================= */
+
+.cart-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:300;
+    display:flex;
+    justify-content:flex-end;
+}
+
+.cart-panel{
+    width:min(450px,100%);
+    height:100%;
+    background:#080808;
+    border-left:1px solid var(--gold);
+    padding:28px;
+    overflow-y:auto;
+    animation:cartIn .3s ease;
+}
+
+.cart-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #252525;
+    padding-bottom:20px;
+    margin-bottom:20px;
+}
+
+.cart-head h2{
+    font-family:'Cinzel',serif;
+    color:var(--gold-light);
+    letter-spacing:3px;
+}
+
+.close-cart{
+    background:none;
+    border:none;
+    color:#888;
+    font-size:25px;
+}
+
+.cart-item{
+    padding:17px 0;
+    border-bottom:1px solid #222;
+}
+
+.cart-item-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.cart-item-name{
+    color:#eee;
+    font-family:'Cinzel',serif;
+    font-size:13px;
+}
+
+.cart-item-price{
+    color:var(--gold);
+    font-size:12px;
+}
+
+.cart-item-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:10px;
+}
+
+.item-qty{
+    color:#999;
+    font-size:12px;
+}
+
+.item-subtotal{
+    color:#ddd;
+    font-size:12px;
+}
+
+.remove-item{
+    border:none;
+    background:none;
+    color:#754848;
+    font-size:11px;
+}
+
+.cart-total{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid var(--gold-dark);
+    display:flex;
+    justify-content:space-between;
+    font-family:'Cinzel',serif;
+    color:var(--gold-light);
+    font-size:18px;
+}
+
+.empty-cart{
+    color:#666;
+    text-align:center;
+    padding:60px 20px;
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes goldMove{
+    0%{background-position:0%}
+    100%{background-position:300%}
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:scale(.9) translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+@keyframes cartIn{
+    from{
+        transform:translateX(100%);
+    }
+    to{
+        transform:translateX(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:1000px){
+    .menu-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:720px){
+    .menu-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .menu-section{
+        padding:10px 12px;
+    }
+
+    .food-img{
+        height:150px;
+    }
+
+    .card-content{
+        padding:13px;
+    }
+
+    .card h3{
+        font-size:13px;
+    }
+
+    .description{
+        font-size:10px;
+    }
+
+    .price{
+        font-size:12px;
+    }
+
+    .order-btn{
+        padding:9px 5px;
+        font-size:9px;
+    }
+
+    .club-title{
+        letter-spacing:5px;
+    }
+}
+
+@media(max-width:430px){
+    .menu-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .food-img{
+        height:125px;
+    }
+
+    .card h3{
+        font-size:11px;
+    }
+
+    .description{
+        min-height:42px;
+        font-size:9px;
+    }
+
+    .price{
+        margin:10px 0;
+    }
+
+    .menu-btn{
+        padding:11px 18px;
+        font-size:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     INTRO PAGE
+========================= -->
+
+<section id="intro">
+    <div class="intro-box">
+        <div class="logo-small">EST. LUTFY CLUB</div>
+
+        <h1 class="intro-title">WELCOME<br>LUTFY CLUB</h1>
+
+        <p class="intro-sub">
+            Choose the menu that you like
+        </p>
+
+        <button class="enter-btn" onclick="enterClub()">
+            ENTER CLUB
+        </button>
+    </div>
+</section>
+
+
+<!-- =========================
+     MAIN WEBSITE
+========================= -->
+
+<section id="main" class="hidden">
+
+    <header class="header">
+        <div class="club-title">LUTFY CLUB</div>
+        <div class="header-line"></div>
+        <div class="choose">CHOOSE YOUR MENU</div>
+    </header>
+
+    <nav class="menu-nav">
+        <button class="menu-btn active" id="foodButton"
+                onclick="showMenu('food')">
+            FOOD MENU
+        </button>
+
+        <button class="menu-btn" id="drinkButton"
+                onclick="showMenu('drink')">
+            DRINK MENU
+        </button>
+    </nav>
+
+    <section class="menu-section">
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+</section>
+
+
+<!-- =========================
+     CART BUTTON
+========================= -->
+
+<button class="cart-button" onclick="openCart()">
+    🛒
+    <span class="cart-count" id="cartCount">0</span>
+</button>
+
+
+<!-- =========================
+     ORDER MODAL
+========================= -->
+
+<div class="modal-bg hidden" id="orderModal">
+
+    <div class="order-modal">
+
+        <div class="modal-label">SELECTED ITEM</div>
+
+        <div class="modal-title" id="modalName">
+            Food
+        </div>
+
+        <div class="modal-price" id="modalPrice">
+            Rp 0
+        </div>
+
+        <div class="buy-title">
+            BELI BERAPA?
+        </div>
+
+        <div class="quantity">
+            <button class="qty-btn" onclick="changeQuantity(-1)">
+                −
+            </button>
+
+            <span class="qty-number" id="quantity">
+                1
+            </span>
+
+            <button class="qty-btn" onclick="changeQuantity(1)">
+                +
+            </button>
+        </div>
+
+        <button class="confirm-btn" onclick="confirmBuy()">
+            BELI
+        </button>
+
+        <button class="close-btn" onclick="closeOrder()">
+            BATAL
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CART
+========================= -->
+
+<div class="cart-overlay hidden" id="cartOverlay">
+
+    <div class="cart-panel">
+
+        <div class="cart-head">
+            <h2>CART</h2>
+
+            <button class="close-cart" onclick="closeCart()">
+                ×
+            </button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <span>TOTAL</span>
+            <span id="cartTotal">Rp 0</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DATA MENU
+===================================================== */
+
+const foodMenu = [
+
+{
+    name:"Spaghetti Bolognese",
+    price:85000,
+    description:"Classic spaghetti with rich beef tomato sauce.",
+    image:"🍝"
+},
+
+{
+    name:"Creamy Mushroom Soup",
+    price:65000,
+    description:"Creamy mushroom soup with a luxurious finish.",
+    image:"🍄"
+},
+
+{
+    name:"Garlic Bread",
+    price:40000,
+    description:"Crispy bread with butter, garlic and herbs.",
+    image:"🥖"
+},
+
+{
+    name:"Caesar Salad",
+    price:55000,
+    description:"Fresh lettuce, parmesan, croutons and Caesar dressing.",
+    image:"🥗"
+},
+
+{
+    name:"Grilled Chicken Steak",
+    price:120000,
+    description:"Tender grilled chicken served with premium sauce.",
+    image:"🍗"
+},
+
+{
+    name:"Salmon Cream Pasta",
+    price:135000,
+    description:"Creamy pasta with premium grilled salmon.",
+    image:"🍝"
+},
+
+{
+    name:"Beef Lasagna",
+    price:115000,
+    description:"Layered pasta, beef ragout and creamy cheese.",
+    image:"🍲"
+},
+
+{
+    name:"Thai Seafood Salad",
+    price:95000,
+    description:"Fresh seafood salad with Thai-inspired dressing.",
+    image:"🦐"
+},
+
+{
+    name:"Lamb Chop",
+    price:175000,
+    description:"Grilled lamb chops with elegant herb seasoning.",
+    image:"🍖"
+},
+
+{
+    name:"Duck Breast",
+    price:165000,
+    description:"Tender roasted duck breast with signature sauce.",
+    image:"🦆"
+},
+
+{
+    name:"Seafood Risotto",
+    price:145000,
+    description:"Creamy Italian risotto with fresh seafood.",
+    image:"🍚"
+},
+
+{
+    name:"Beef Tenderloin Steak",
+    price:220000,
+    description:"Premium tenderloin steak cooked to perfection.",
+    image:"🥩"
+},
+
+{
+    name:"T-Bone Steak",
+    price:250000,
+    description:"Premium T-Bone cut with rich grilled flavor.",
+    image:"🥩"
+},
+
+{
+    name:"Grilled Atlantic Lobster",
+    price:285000,
+    description:"Fresh Atlantic lobster grilled with butter and herbs.",
+    image:"🦞"
+},
+
+{
+    name:"Foie Gras",
+    price:195000,
+    description:"Elegant gourmet foie gras with signature reduction.",
+    image:"🍽️"
+},
+
+{
+    name:"Black Truffle Pasta",
+    price:210000,
+    description:"Silky pasta infused with premium black truffle.",
+    image:"🍝"
+}
+
+];
+
+
+/* =====================================================
+   DRINK MENU
+   NON-ALCOHOLIC MOCKTAILS
+===================================================== */
+
+const drinkMenu = [
+
+{
+    name:"Golden Sunset",
+    price:55000,
+    description:"Tropical citrus mocktail with a golden sunset finish.",
+    image:"🍹"
+},
+
+{
+    name:"Royal Berry",
+    price:60000,
+    description:"Fresh berries, citrus and sparkling soda.",
+    image:"🍓"
+},
+
+{
+    name:"Golden Mojito",
+    price:55000,
+    description:"Refreshing mint, lime and sparkling soda.",
+    image:"🍋"
+},
+
+{
+    name:"Passion Royale",
+    price:60000,
+    description:"Passion fruit, orange and premium sparkling soda.",
+    image:"🥭"
+},
+
+{
+    name:"Midnight Blue",
+    price:65000,
+    description:"Blueberry, citrus and refreshing tonic-style soda.",
+    image:"🫐"
+},
+
+{
+    name:"Rose Garden",
+    price:60000,
+    description:"Rose, strawberry and sparkling citrus.",
+    image:"🌹"
+},
+
+{
+    name:"Tropical Gold",
+    price:58000,
+    description:"Pineapple, mango and fresh citrus.",
+    image:"🍍"
+},
+
+{
+    name:"Lime Spark",
+    price:50000,
+    description:"Fresh lime with sparkling soda and mint.",
+    image:"🍈"
+},
+
+{
+    name:"Peach Bellini",
+    price:60000,
+    description:"Sweet peach, citrus and sparkling soda.",
+    image:"🍑"
+},
+
+{
+    name:"Lutfy Signature",
+    price:75000,
+    description:"The signature non-alcoholic drink of LUTFY CLUB.",
+    image:"✨"
+}
+
+];
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+let cart = [];
+
+let selectedItem = null;
+let selectedQuantity = 1;
+
+
+/* =====================================================
+   ENTER CLUB
+===================================================== */
+
+function enterClub(){
+
+    document.getElementById("intro").classList.add("hidden");
+
+    document.getElementById("main").classList.remove("hidden");
+
+    showMenu("food");
+}
+
+
+/* =====================================================
+   SHOW MENU
+===================================================== */
+
+function showMenu(type){
+
+    const grid = document.getElementById("menuGrid");
+
+    const foodButton = document.getElementById("foodButton");
+    const drinkButton = document.getElementById("drinkButton");
+
+    grid.innerHTML = "";
+
+    let menu;
+
+    if(type === "food"){
+
+        menu = foodMenu;
+
+        foodButton.classList.add("active");
+        drinkButton.classList.remove("active");
+
+    }else{
+
+        menu = drinkMenu;
+
+        drinkButton.classList.add("active");
+        foodButton.classList.remove("active");
+
+    }
+
+
+    menu.forEach((item,index)=>{
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        /*
+           SVG DATA URI
+           Semua gambar tertanam di dalam HTML.
+           Tidak membutuhkan file JPG/PNG eksternal.
+        */
+
+        const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="700"
+             height="450"
+             viewBox="0 0 700 450">
+
+            <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#151515"/>
+                    <stop offset="100%" stop-color="#050505"/>
+                </linearGradient>
+
+                <radialGradient id="plate">
+                    <stop offset="0%" stop-color="#333"/>
+                    <stop offset="70%" stop-color="#151515"/>
+                    <stop offset="100%" stop-color="#050505"/>
+                </radialGradient>
+            </defs>
+
+            <rect width="700" height="450" fill="url(#bg)"/>
+
+            <circle cx="350"
+                    cy="225"
+                    r="155"
+                    fill="url(#plate)"
+                    stroke="#8d6d18"
+                    stroke-width="3"/>
+
+            <circle cx="350"
+                    cy="225"
+                    r="125"
+                    fill="#0c0c0c"
+                    stroke="#444"
+                    stroke-width="2"/>
+
+            <text x="350"
+                  y="220"
+                  text-anchor="middle"
+                  font-size="92">
+                  ${item.image}
+            </text>
+
+            <text x="350"
+                  y="300"
+                  text-anchor="middle"
+                  fill="#d4af37"
+                  font-family="serif"
+                  font-size="22"
+                  letter-spacing="3">
+                  LUTFY CLUB
+            </text>
+
+            <line x1="80"
+                  y1="60"
+                  x2="620"
+                  y2="60"
+                  stroke="#8d6d18"
+                  stroke-width="1"/>
+
+            <line x1="80"
+                  y1="390"
+                  x2="620"
+                  y2="390"
+                  stroke="#8d6d18"
+                  stroke-width="1"/>
+
+        </svg>
+        `;
+
+        const image = "data:image/svg+xml;charset=UTF-8," +
+                      encodeURIComponent(svg);
+
+
+        card.innerHTML = `
+
+            <img
+                class="food-img"
+                src="${image}"
+                alt="${item.name}"
+            >
+
+            <div class="card-content">
+
+                <h3>${item.name}</h3>
+
+                <p class="description">
+                    ${item.description}
+                </p>
+
+                <div class="price">
+                    ${formatPrice(item.price)}
+                </div>
+
+                <button
+                    class="order-btn"
+                    onclick='openOrder(${JSON.stringify(item)})'>
+                    ADD TO CART
+                </button>
+
+            </div>
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   ORDER MODAL
+===================================================== */
+
+function openOrder(item){
+
+    selectedItem = item;
+
+    selectedQuantity = 1;
+
+    document.getElementById("modalName").textContent =
+        item.name;
+
+    document.getElementById("modalPrice").textContent =
+        formatPrice(item.price);
+
+    document.getElementById("quantity").textContent =
+        selectedQuantity;
+
+    document
+        .getElementById("orderModal")
+        .classList.remove("hidden");
+}
+
+
+function closeOrder(){
+
+    document
+        .getElementById("orderModal")
+        .classList.add("hidden");
+
+    selectedItem = null;
+
+    selectedQuantity = 1;
+}
+
+
+function changeQuantity(value){
+
+    selectedQuantity += value;
+
+    if(selectedQuantity < 1){
+        selectedQuantity = 1;
+    }
+
+    document.getElementById("quantity").textContent =
+        selectedQuantity;
+}
+
+
+/* =====================================================
+   CONFIRM BUY
+===================================================== */
+
+function confirmBuy(){
+
+    if(!selectedItem) return;
+
+
+    const existing = cart.find(
+        item => item.name === selectedItem.name
+    );
+
+
+    if(existing){
+
+        existing.quantity += selectedQuantity;
+
+    }else{
+
+        cart.push({
+
+            name:selectedItem.name,
+
+            price:selectedItem.price,
+
+            quantity:selectedQuantity
+
+        });
+
+    }
+
+
+    updateCart();
+
+    closeOrder();
+
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+function openCart(){
+
+    updateCart();
+
+    document
+        .getElementById("cartOverlay")
+        .classList.remove("hidden");
+}
+
+
+function closeCart(){
+
+    document
+        .getElementById("cartOverlay")
+        .classList.add("hidden");
+
+}
+
+
+function updateCart(){
+
+    const container =
+        document.getElementById("cartItems");
+
+    const count =
+        document.getElementById("cartCount");
+
+
+    let totalQuantity = 0;
+
+    cart.forEach(item=>{
+        totalQuantity += item.quantity;
+    });
+
+
+    count.textContent = totalQuantity;
+
+
+    if(cart.length === 0){
+
+        container.innerHTML = `
+            <div class="empty-cart">
+                YOUR CART IS EMPTY
+            </div>
+        `;
+
+        document.getElementById("cartTotal").textContent =
+            formatPrice(0);
+
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    let total = 0;
+
+
+    cart.forEach((item,index)=>{
+
+        const subtotal =
+            item.price * item.quantity;
+
+        total += subtotal;
+
+
+        const element =
+            document.createElement("div");
+
+        element.className = "cart-item";
+
+
+        element.innerHTML = `
+
+            <div class="cart-item-top">
+
+                <div class="cart-item-name">
+                    ${item.name}
+                </div>
+
+                <div class="cart-item-price">
+                    ${formatPrice(item.price)}
+                </div>
+
+            </div>
+
+            <div class="cart-item-bottom">
+
+                <span class="item-qty">
+                    QTY: ${item.quantity}
+                </span>
+
+                <span class="item-subtotal">
+                    ${formatPrice(subtotal)}
+                </span>
+
+                <button
+                    class="remove-item"
+                    onclick="removeItem(${index})">
+                    REMOVE
+                </button>
+
+            </div>
+        `;
+
+
+        container.appendChild(element);
+
+    });
+
+
+    document.getElementById("cartTotal").textContent =
+        formatPrice(total);
+
+}
+
+
+/* =====================================================
+   REMOVE ITEM
+===================================================== */
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+
+/* =====================================================
+   PRICE FORMAT
+===================================================== */
+
+function formatPrice(number){
+
+    return "Rp " +
+        number.toLocaleString("id-ID");
+
+}
+
+
+/* =====================================================
+   CLOSE WHEN CLICKING OUTSIDE
+===================================================== */
+
+document
+.getElementById("orderModal")
+.addEventListener("click",function(e){
+
+    if(e.target === this){
+        closeOrder();
+    }
+
+});
+
+
+document
+.getElementById("cartOverlay")
+.addEventListener("click",function(e){
+
+    if(e.target === this){
+        closeCart();
+    }
+
+});
+
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+showMenu("food");
+
+</script>
+
+</body>
+  </html>
